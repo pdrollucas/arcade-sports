@@ -1,21 +1,20 @@
-import * as vscode from 'vscode';
+import type { Records, Sport } from '../shared/protocol.js';
+import { emptyRecords } from './sports';
 
-export const SPORTS = ['volleyball', 'tennis', 'padel'] as const;
-export type Sport = (typeof SPORTS)[number];
-export type Records = Record<Sport, number>;
-
-export function isSport(value: unknown): value is Sport {
-  return SPORTS.includes(value as Sport);
+/** Where the records are kept. vscode.Memento (globalState) fits this, and so does a plain object in tests. */
+export interface KeyValueStorage {
+  get<T>(key: string): T | undefined;
+  update(key: string, value: unknown): PromiseLike<void>;
 }
 
 /** Stores the personal high score of each sport (persists across VS Code sessions). */
 export class RecordsStore {
   private static readonly KEY = 'arcadeSports.records';
 
-  constructor(private readonly storage: vscode.Memento) {}
+  constructor(private readonly storage: KeyValueStorage) {}
 
   all(): Records {
-    return { volleyball: 0, tennis: 0, padel: 0, ...this.storage.get<Partial<Records>>(RecordsStore.KEY) };
+    return { ...emptyRecords(), ...this.storage.get<Partial<Records>>(RecordsStore.KEY) };
   }
 
   /** Submits a score; it is only saved if it beats the current high score. */

@@ -1,5 +1,9 @@
-// The sports of the game. (The ids must match the ones in src/RecordsStore.ts.)
-export type Sport = 'volleyball' | 'tennis' | 'padel';
-export type Records = Record<Sport, number>;
+import type { Records, Sport } from '../../shared/protocol.js';
 
-export const SPORTS: Sport[] = ['volleyball', 'tennis', 'padel'];
+export type { Records, Sport };
+
+/** Typed as Records so adding a sport to the shared protocol fails to compile until it is listed here. */
+export const emptyRecords = (): Records => ({ volleyball: 0, tennis: 0, padel: 0 });
+
+/** In menu order. */
+export const SPORTS = Object.keys(emptyRecords()) as Sport[];
