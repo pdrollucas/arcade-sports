@@ -1,9 +1,11 @@
-# Only the compiled extension, the webview bundle and the media files go into the package.
+# Only the compiled extension, the webview bundle, the media files and the icon go into the package.
+# The images of the README (docs/) are served from the repository instead.
 .vscode/**
 src/**
 webview/**
 shared/**
 test/**
+docs/**
 out/test/**
 node_modules/**
 **/*.map

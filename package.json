@@ -2,8 +2,38 @@
   "name": "arcade-sports",
   "displayName": "Arcade Sports",
   "description": "Quick retro arcade mini-games for the in-between moments: volleyball, tennis and padel, right inside VS Code.",
-  "version": "0.0.1",
-  "publisher": "local",
+  "version": "0.1.0",
+  "publisher": "pdrollucas",
+  "author": {
+    "name": "pdrollucas",
+    "url": "https://github.com/pdrollucas"
+  },
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/pdrollucas/arcade-sports.git"
+  },
+  "bugs": {
+    "url": "https://github.com/pdrollucas/arcade-sports/issues"
+  },
+  "homepage": "https://github.com/pdrollucas/arcade-sports#readme",
+  "keywords": [
+    "game",
+    "games",
+    "arcade",
+    "retro",
+    "pixel art",
+    "volleyball",
+    "tennis",
+    "padel",
+    "break",
+    "fun"
+  ],
+  "icon": "icon.png",
+  "galleryBanner": {
+    "color": "#0d0221",
+    "theme": "dark"
+  },
   "engines": {
     "vscode": "^1.85.0"
   },
