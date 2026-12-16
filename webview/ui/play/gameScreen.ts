@@ -9,6 +9,7 @@ import { GameLoop } from './gameLoop.js';
 import { GameOverOverlay } from './gameOverOverlay.js';
 import { Hud } from './hud.js';
 import { Input } from './input.js';
+import { PauseOverlay } from './pauseOverlay.js';
 
 export interface GameScreenEvents {
   /** The player asked to go back to the menu (button or Esc). */
@@ -27,17 +28,27 @@ interface Session {
   loop: GameLoop;
 }
 
-/** The match screen. Shortcuts: Esc (menu) and Space/Enter (play again after a game over). */
+/**
+ * The match screen. Pause: click, Space, or the mouse leaving the court; click or Space continue.
+ * Other shortcuts: Esc (menu) and Space/Enter (play again after a game over).
+ */
 export class GameScreen {
   private readonly root = $('game');
   private readonly canvas = $<HTMLCanvasElement>('canvas');
   private readonly hud = new Hud();
   private readonly overlay = new GameOverOverlay(() => this.playAgain());
+  private readonly pauseOverlay = new PauseOverlay();
   private session: Session | null = null;
 
   constructor(private readonly events: GameScreenEvents) {
     $('back').addEventListener('click', () => events.onExit());
     window.addEventListener('keydown', (e) => this.onKey(e));
+
+    const stage = $('stage');
+    stage.addEventListener('pointerdown', (e) => {
+      if (e.button === 0) this.togglePause();
+    });
+    stage.addEventListener('mouseleave', () => this.pause());
   }
 
   /** Starts a match. `record` is the sport's current hi-score. */
@@ -45,6 +56,7 @@ export class GameScreen {
     this.stop();
     this.root.hidden = false;
     this.overlay.hide();
+    this.pauseOverlay.render(false);
 
     const rules = RULES[sport];
     const game = new Game(
@@ -71,6 +83,7 @@ export class GameScreen {
       this.session.input.dispose();
       this.session = null;
     }
+    this.pauseOverlay.render(false);
     this.root.hidden = true;
   }
 
@@ -78,11 +91,33 @@ export class GameScreen {
     if (this.session) this.start(this.session.sport, this.session.record);
   }
 
+  private pause(): void {
+    const game = this.session?.game;
+    if (!game) return;
+    game.pause();
+    this.pauseOverlay.render(game.paused);
+  }
+
+  private togglePause(): void {
+    const game = this.session?.game;
+    if (!game) return;
+    game.togglePause();
+    this.pauseOverlay.render(game.paused);
+  }
+
   private onKey(e: KeyboardEvent): void {
-    const session = this.session;
-    if (!session) return;
-    if (e.key === 'Escape') this.events.onExit();
-    else if ((e.key === ' ' || e.key === 'Enter') && session.game.phase === 'over') this.playAgain();
+    const game = this.session?.game;
+    if (!game) return;
+    if (e.key === 'Escape') {
+      this.events.onExit();
+    } else if (e.key === ' ') {
+      e.preventDefault(); // do not scroll the page
+      if (e.repeat) return; // holding the key must not flicker the pause
+      if (game.phase === 'over') this.playAgain();
+      else this.togglePause();
+    } else if (e.key === 'Enter' && game.phase === 'over') {
+      this.playAgain();
+    }
   }
 
   private finish(score: number): void {

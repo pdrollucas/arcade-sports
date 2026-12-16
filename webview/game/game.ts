@@ -23,6 +23,8 @@ export interface GameView {
   readonly lives: number;
   /** How the last point ended, shown between points. */
   readonly lastPoint: Point | null;
+  /** While paused, nothing moves. */
+  readonly paused: boolean;
   readonly ball: BallState;
   readonly playerX: number;
   readonly cpuX: number;
@@ -42,6 +44,7 @@ export class Game implements GameView {
   private readonly match: Match;
   private rally: Rally = { owner: 'cpu', bounces: 0 };
   private speedMultiplier = 1;
+  private frozen = false;
 
   constructor(
     private readonly events: GameEvents,
@@ -55,6 +58,9 @@ export class Game implements GameView {
     events.onChange(this.score, this.lives);
   }
 
+  get paused(): boolean {
+    return this.frozen;
+  }
   get phase(): Phase {
     return this.match.phase;
   }
@@ -77,7 +83,22 @@ export class Game implements GameView {
     return this.cpu.racket.x;
   }
 
+  /** Freezes everything. A finished game cannot be paused. */
+  pause(): void {
+    if (this.match.phase !== 'over') this.frozen = true;
+  }
+
+  resume(): void {
+    this.frozen = false;
+  }
+
+  togglePause(): void {
+    if (this.frozen) this.resume();
+    else this.pause();
+  }
+
   update(dt: number, controls: Controls): void {
+    if (this.frozen) return;
     dt = Math.min(dt, MAX_FRAME_TIME);
     steer(this.player, controls, dt);
     if (this.match.phase === 'over') return;

@@ -106,3 +106,84 @@ for (const sport of SPORTS) {
     }
   });
 }
+
+// ---------- Pause ----------
+
+/** Plays until the ball is in the air, so there is something moving to freeze. */
+function playUntilBallMoves(game: Game): void {
+  for (let i = 0; i < 60 * 10 && (game.phase !== 'playing' || game.ball.vy === 0); i++) game.update(DT, IDLE);
+}
+
+test('a paused game does not move anything', () => {
+  const { game } = setup('tennis', seeded(3));
+  playUntilBallMoves(game);
+  game.pause();
+  const before = JSON.stringify([game.ball, game.playerX, game.cpuX, game.score, game.lives, game.phase]);
+
+  for (let i = 0; i < 120; i++) game.update(DT, { left: false, right: true, pointerX: null });
+
+  assert.equal(game.paused, true);
+  assert.equal(
+    JSON.stringify([game.ball, game.playerX, game.cpuX, game.score, game.lives, game.phase]),
+    before,
+  );
+});
+
+test('the player racket is frozen too, while paused', () => {
+  const { game } = setup('tennis', seeded(3));
+  game.pause();
+  game.update(DT, { left: false, right: true, pointerX: null });
+  assert.equal(game.playerX, 0.5);
+});
+
+test('after resuming, the game goes on from where it stopped', () => {
+  const { game } = setup('padel', seeded(5));
+  playUntilBallMoves(game);
+  game.pause();
+  for (let i = 0; i < 300; i++) game.update(DT, IDLE);
+  const { y } = game.ball;
+
+  game.resume();
+  assert.equal(game.paused, false);
+  game.update(DT, IDLE);
+  assert.ok(Math.abs(game.ball.y - y) < 0.05, `the ball jumped from ${y} to ${game.ball.y}`);
+});
+
+test('pausing while serving freezes the serve countdown', () => {
+  const { game } = setup('tennis', () => 0.9); // the CPU serves
+  game.pause();
+  for (let i = 0; i < 60 * 10; i++) game.update(DT, IDLE); // far more than the serve delay
+  assert.equal(game.phase, 'serving');
+  game.resume();
+  for (let i = 0; i < 60 * 3 && game.phase === 'serving'; i++) game.update(DT, IDLE);
+  assert.equal(game.phase, 'playing');
+});
+
+test('togglePause switches between paused and playing', () => {
+  const { game } = setup('volleyball', seeded(1));
+  assert.equal(game.paused, false);
+  game.togglePause();
+  assert.equal(game.paused, true);
+  game.togglePause();
+  assert.equal(game.paused, false);
+});
+
+test('pausing twice, or resuming a game that is not paused, changes nothing', () => {
+  const { game } = setup('volleyball', seeded(1));
+  game.resume();
+  assert.equal(game.paused, false);
+  game.pause();
+  game.pause();
+  assert.equal(game.paused, true);
+  game.resume();
+  assert.equal(game.paused, false);
+});
+
+test('a finished game cannot be paused', () => {
+  const { game, over } = setup('volleyball', () => 0.9);
+  while (game.phase !== 'over') game.update(DT, IDLE);
+  game.pause();
+  game.togglePause();
+  assert.equal(game.paused, false);
+  assert.deepEqual(over, [0]);
+});

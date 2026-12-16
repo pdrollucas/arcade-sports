@@ -227,7 +227,8 @@ canvas {
     0 0 0 3px #000,
     0 0 26px var(--pink);
 }
-#overlay {
+#overlay,
+#pause {
   position: absolute;
   inset: 0;
   display: flex;
@@ -237,7 +238,8 @@ canvas {
   gap: 8px;
   background: rgba(13, 2, 33, 0.85);
 }
-#overlay h2 {
+#overlay h2,
+#pause h2 {
   margin: 0;
   font-size: clamp(28px, 8vw, 46px);
   color: #ff3b3b;
@@ -245,8 +247,21 @@ canvas {
     3px 3px 0 #000,
     0 0 18px #ff3b3b;
 }
-#overlay p {
+#pause h2 {
+  color: var(--cyan);
+  text-shadow:
+    3px 3px 0 #000,
+    0 0 18px var(--cyan);
+}
+#overlay p,
+#pause p {
   margin: 0;
+}
+#pause {
+  cursor: pointer;
+}
+#pause p {
+  animation: blink 1s steps(2, start) infinite;
 }
 #overlay .record {
   color: var(--yellow);
@@ -270,6 +285,7 @@ canvas {
 @media (prefers-reduced-motion: reduce) {
   .blink,
   .mini .ball,
+  #pause p,
   #overlay .record {
     animation: none;
   }

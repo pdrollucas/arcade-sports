@@ -26,11 +26,15 @@
         <span id="lives"></span>
         <span id="record"></span>
       </header>
-      <div class="stage">
+      <div class="stage" id="stage">
         <canvas id="canvas" width="320" height="240" tabindex="0"></canvas>
         <div id="overlay" hidden></div>
+        <div id="pause" hidden>
+          <h2>PAUSED</h2>
+          <p>Click or press Space to continue</p>
+        </div>
       </div>
-      <p class="hint">← → or A / D or mouse to move · Esc for menu</p>
+      <p class="hint">← → or A / D or mouse to move · Space or click to pause · Esc for menu</p>
     </section>
 
     <!-- Templates cloned by the webview code: the markup lives here and the code only fills in the text. -->
