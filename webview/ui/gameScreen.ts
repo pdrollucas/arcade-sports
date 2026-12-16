@@ -1,7 +1,8 @@
 import { $, cloneTemplate, field, formatScore } from './dom.js';
 import { Game } from '../game/game.js';
 import { Input } from './input.js';
-import { pointerToCourtX, Renderer } from '../render/renderer.js';
+import { pointerToCourtX } from '../render/projection.js';
+import { Renderer } from '../render/renderer.js';
 import { RULES } from '../game/rules.js';
 import { Sport } from '../game/sports.js';
 import { THEMES } from '../render/themes.js';
