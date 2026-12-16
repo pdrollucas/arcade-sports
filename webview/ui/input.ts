@@ -1,4 +1,4 @@
-import type { Controls } from './game.js';
+import type { Controls } from '../game/player.js';
 
 /** Keyboard (arrows / A D) and mouse. Once a key is used, the mouse is ignored until it moves again. */
 export class Input implements Controls {

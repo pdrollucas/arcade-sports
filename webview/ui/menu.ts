@@ -1,5 +1,6 @@
 import { $, cloneTemplate, field, formatScore } from './dom.js';
-import { Records, Sport, SPORTS, THEMES } from './themes.js';
+import { Records, Sport, SPORTS } from '../game/sports.js';
+import { THEMES } from '../render/themes.js';
 
 /** Sport selection screen. Shortcuts: keys 1, 2 and 3. */
 export class Menu {

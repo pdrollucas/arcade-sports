@@ -20,10 +20,13 @@
     ]
   },
   "scripts": {
+    "clean": "node -e \"require('fs').rmSync('out',{recursive:true,force:true})\"",
+    "precompile": "npm run clean",
     "compile": "tsc -p ./ && tsc -p ./webview",
     "watch": "run-p watch:extension watch:webview",
     "watch:extension": "tsc -p ./ --watch --preserveWatchOutput",
     "watch:webview": "tsc -p ./webview --watch --preserveWatchOutput",
+    "pretest": "node -e \"require('fs').rmSync('out/test',{recursive:true,force:true})\"",
     "test": "tsc -p ./tsconfig.test.json && node --test \"out/test/test/**/*.test.js\"",
     "lint": "eslint .",
     "format": "prettier --write .",

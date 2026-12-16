@@ -1,5 +1,7 @@
-import { BALL_RADIUS, CPU_Y, Game, PLAYER_Y, WALL_X, WALL_Y } from './game.js';
-import type { Rules } from './rules.js';
+import { BALL_RADIUS, CPU_Y, PLAYER_Y, WALL_X, WALL_Y } from '../game/court.js';
+import type { GameView } from '../game/game.js';
+import { POINT_MESSAGES } from './messages.js';
+import type { Rules } from '../game/rules.js';
 import type { Theme } from './themes.js';
 
 // Draws at low resolution (320x240); CSS scales it up with crisp pixels.
@@ -41,14 +43,14 @@ export class Renderer {
     this.ctx = canvas.getContext('2d')!;
   }
 
-  render(game: Game): void {
+  render(game: GameView): void {
     this.drawCourt();
     if (this.rules.walls) this.drawWalls();
-    this.drawPlayer(game.cpu.x, CPU_Y, CPU_LOOK, true);
+    this.drawPlayer(game.cpuX, CPU_Y, CPU_LOOK, true);
     this.drawNet();
-    this.drawPlayer(game.player.x, PLAYER_Y, PLAYER_LOOK, false);
+    this.drawPlayer(game.playerX, PLAYER_Y, PLAYER_LOOK, false);
     if (game.phase !== 'over') this.drawBall(game.ball.x, game.ball.y, game.ball.z);
-    if (game.phase === 'serving' && game.message) this.drawMessage(game.message);
+    if (game.phase === 'serving' && game.lastPoint) this.drawMessage(POINT_MESSAGES[game.lastPoint.reason]);
   }
 
   private rect(color: string, x: number, y: number, w: number, h: number): void {

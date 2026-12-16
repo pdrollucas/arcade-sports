@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { RULES } from '../webview/rules.js';
-import { SPORTS } from '../webview/themes.js';
+import { RULES } from '../../webview/game/rules.js';
+import { SPORTS } from '../../webview/game/sports.js';
 
 test('every sport has rules', () => {
   for (const sport of SPORTS) assert.ok(RULES[sport], sport);

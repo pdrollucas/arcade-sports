@@ -1,8 +1,6 @@
-// The sports only change the colors; the rules are the same.
-// (The ids must match the ones in src/RecordsStore.ts.)
-export type Sport = 'volleyball' | 'tennis' | 'padel';
-export type Records = Record<Sport, number>;
+import type { Sport } from '../game/sports.js';
 
+// The sports only change the colors; the rules are the same (see game/rules.ts).
 export interface Theme {
   label: string;
   surround: string; // area outside the court
@@ -10,8 +8,6 @@ export interface Theme {
   lines: string;
   net: string;
 }
-
-export const SPORTS: Sport[] = ['volleyball', 'tennis', 'padel'];
 
 export const THEMES: Record<Sport, Theme> = {
   volleyball: {

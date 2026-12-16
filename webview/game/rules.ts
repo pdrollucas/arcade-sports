@@ -1,4 +1,4 @@
-import type { Sport } from './themes.js';
+import type { Sport } from './sports.js';
 
 /** What changes from one sport to another (colors live in themes.ts). */
 export interface Rules {

@@ -1,9 +1,10 @@
 import { $, cloneTemplate, field, formatScore } from './dom.js';
-import { Game } from './game.js';
+import { Game } from '../game/game.js';
 import { Input } from './input.js';
-import { pointerToCourtX, Renderer } from './renderer.js';
-import { RULES } from './rules.js';
-import { Sport, THEMES } from './themes.js';
+import { pointerToCourtX, Renderer } from '../render/renderer.js';
+import { RULES } from '../game/rules.js';
+import { Sport } from '../game/sports.js';
+import { THEMES } from '../render/themes.js';
 
 export interface GameScreenEvents {
   /** The player asked to go back to the menu (button or Esc). */
