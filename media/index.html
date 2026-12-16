@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <!-- Os trechos {{entre chaves}} são preenchidos por src/GamePanel.ts ao abrir o painel. -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src {{cspSource}}; script-src {{cspSource}};">
+  <link rel="stylesheet" href="{{styleUri}}">
+  <title>Arcade Sports</title>
+</head>
+<body>
+  <section id="menu">
+    <h1 class="title"><span>ARCADE</span><span>SPORTS</span></h1>
+    <p class="tagline">Enquanto o Claude pensa...</p>
+    <p class="blink">▶ escolha seu jogo ◀</p>
+    <div class="sports" id="sports"></div>
+    <p class="hint">Clique ou aperte 1, 2 ou 3</p>
+  </section>
+
+  <section id="game" hidden>
+    <header>
+      <button id="back" class="link">← Menu</button>
+      <span id="score"></span>
+      <span id="lives"></span>
+      <span id="record"></span>
+    </header>
+    <div class="stage">
+      <canvas id="canvas" width="320" height="240" tabindex="0"></canvas>
+      <div id="overlay" hidden></div>
+    </div>
+    <p class="hint">← → ou A / D ou mouse para mover · Esc volta ao menu</p>
+  </section>
+
+  <!-- Modelos clonados pelo webview/main.ts: o HTML fica aqui e o código só preenche os textos. -->
+  <template id="tpl-sport">
+    <button class="sport">
+      <span class="key" data-field="key"></span>
+      <svg class="mini" viewBox="0 0 100 70" aria-hidden="true">
+        <polygon class="court" points="18,4 82,4 98,66 2,66" />
+        <line class="line" x1="50" y1="20" x2="50" y2="50" />
+        <rect class="net" x="9" y="33" width="82" height="4" />
+        <rect class="cpu" x="44" y="9" width="12" height="6" />
+        <rect class="me" x="44" y="56" width="12" height="6" />
+        <rect class="ball" x="48" y="33" width="5" height="5" />
+      </svg>
+      <strong data-field="label"></strong>
+      <small>Recorde <span data-field="record"></span></small>
+    </button>
+  </template>
+
+  <template id="tpl-gameover">
+    <h2>GAME OVER</h2>
+    <p>Pontos: <strong data-field="score"></strong></p>
+    <p class="record" data-field="newRecord" hidden>★ Novo recorde! ★</p>
+    <button data-field="again">▶ Jogar de novo (Espaço)</button>
+  </template>
+
+  <script type="module" src="{{scriptUri}}"></script>
+</body>
+</html>

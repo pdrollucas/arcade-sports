@@ -1,3 +1,5 @@
+import * as fs from 'fs';
+import * as path from 'path';
 import * as vscode from 'vscode';
 import { isSport, RecordsStore } from './RecordsStore';
 
@@ -50,40 +52,17 @@ export class GamePanel {
     }
   }
 
+  /** Lê media/index.html e troca os marcadores {{...}} pelos endereços válidos dentro do webview. */
   private renderHtml(): string {
     const webview = this.panel.webview;
-    const uri = (...path: string[]) => webview.asWebviewUri(vscode.Uri.joinPath(this.extensionUri, ...path));
-    return /* html */ `<!DOCTYPE html>
-<html lang="pt-BR">
-<head>
-  <meta charset="UTF-8">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src ${webview.cspSource}; script-src ${webview.cspSource};">
-  <link rel="stylesheet" href="${uri('media', 'style.css')}">
-  <title>Arcade Sports</title>
-</head>
-<body>
-  <section id="menu">
-    <h1>Arcade Sports</h1>
-    <p>Enquanto o Claude pensa, escolha um esporte:</p>
-    <div class="sports" id="sports"></div>
-  </section>
-
-  <section id="game" hidden>
-    <header>
-      <button id="back" class="link">← Menu</button>
-      <span id="score"></span>
-      <span id="lives"></span>
-      <span id="record"></span>
-    </header>
-    <div class="stage">
-      <canvas id="canvas" width="320" height="240" tabindex="0"></canvas>
-      <div id="overlay" hidden></div>
-    </div>
-    <p class="hint">← → ou A / D ou mouse para mover · Esc volta ao menu</p>
-  </section>
-
-  <script type="module" src="${uri('out', 'webview', 'main.js')}"></script>
-</body>
-</html>`;
+    const uri = (...segments: string[]) =>
+      webview.asWebviewUri(vscode.Uri.joinPath(this.extensionUri, ...segments)).toString();
+    const values: Record<string, string> = {
+      cspSource: webview.cspSource,
+      styleUri: uri('media', 'style.css'),
+      scriptUri: uri('out', 'webview', 'main.js'),
+    };
+    const template = fs.readFileSync(path.join(this.extensionUri.fsPath, 'media', 'index.html'), 'utf8');
+    return template.replace(/\{\{(\w+)\}\}/g, (_, key: string) => values[key] ?? '');
   }
 }

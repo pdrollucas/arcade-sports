@@ -1,42 +1,107 @@
-body {
-  font-family: var(--vscode-font-family);
-  color: var(--vscode-foreground);
-  padding: 16px;
-  max-width: 680px;
-  margin: 0 auto;
-  text-align: center;
+/* Tema arcade retrô. Sem fontes externas (a CSP do painel não permite). */
+:root {
+  --yellow: #ffe14d;
+  --pink: #ff2ea6;
+  --cyan: #2de2e6;
+  --purple: #5b2bd6;
+  --font: "Lucida Console", "Courier New", monospace;
 }
-h1 { margin-bottom: 4px; }
 [hidden] { display: none !important; }
 
-.sports { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; margin-top: 20px; }
-.sport {
-  width: 150px; padding: 16px 8px; cursor: pointer;
-  background: var(--court); color: #111;
-  border: 4px solid var(--lines); border-radius: 8px;
-  display: flex; flex-direction: column; gap: 4px; align-items: center;
-  font-size: 1em;
+html { background: #0d0221; }
+body {
+  margin: 0;
+  min-height: 100vh;
+  overflow-x: hidden;
+  background: linear-gradient(#0d0221 0%, #2a0845 65%, #0d0221 100%);
+  color: #fff;
+  font-family: var(--font);
+  font-weight: bold;
+  text-transform: uppercase;
+  text-align: center;
 }
-.sport:hover, .sport:focus-visible { transform: translateY(-3px); outline: 2px solid var(--vscode-focusBorder); }
-.sport .emoji { font-size: 2.2em; }
+section { position: relative; z-index: 1; max-width: 700px; margin: 0 auto; padding: 20px 16px; }
 
-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; font-weight: bold; }
-.link { background: none; border: none; color: var(--vscode-textLink-foreground); cursor: pointer; font-size: 1em; }
+/* Linhas de TV antiga */
+body::after {
+  content: "";
+  position: fixed; inset: 0; z-index: 5; pointer-events: none;
+  background: repeating-linear-gradient(transparent 0 2px, rgba(0, 0, 0, 0.18) 2px 3px);
+}
+@keyframes blink { 50% { opacity: 0; } }
+@keyframes rally {
+  0%, 100% { transform: translate(-16px, -22px); }
+  50% { transform: translate(16px, 22px); }
+}
+
+/* ---------- Menu ---------- */
+.title { margin: 8px 0 4px; line-height: 1.05; font-size: clamp(34px, 11vw, 64px); letter-spacing: 4px; }
+.title span { display: block; }
+.title span:first-child { color: var(--cyan); text-shadow: 3px 3px 0 var(--purple), 6px 6px 0 #000; }
+.title span:last-child { color: var(--yellow); text-shadow: 3px 3px 0 var(--pink), 6px 6px 0 #000; }
+.tagline { color: #c9b8ff; margin: 12px 0 4px; }
+.blink { color: var(--yellow); margin: 8px 0 22px; animation: blink 1s steps(2, start) infinite; }
+
+.sports { display: flex; gap: 18px; justify-content: center; flex-wrap: wrap; }
+.sport {
+  position: relative; width: 170px; padding: 14px 10px 12px; cursor: pointer;
+  display: flex; flex-direction: column; align-items: center; gap: 6px;
+  background: #150a33; color: #fff; font: inherit; text-transform: inherit;
+  border: 4px solid var(--court);
+  box-shadow: 0 0 0 3px #000, 6px 6px 0 3px #000, 0 0 22px var(--court);
+  transition: transform 0.1s steps(2);
+}
+.sport:hover, .sport:focus-visible {
+  transform: translate(-3px, -5px); outline: none;
+  box-shadow: 0 0 0 3px #000, 9px 11px 0 3px #000, 0 0 34px var(--court);
+}
+.sport:active { transform: translate(2px, 2px); }
+.sport strong { font-size: 1.25em; letter-spacing: 2px; }
+.sport small { color: var(--yellow); font-size: 0.75em; }
+.sport .key {
+  position: absolute; top: -4px; left: -4px; width: 22px; height: 22px; line-height: 22px;
+  background: var(--court); color: #000; font-size: 0.85em;
+}
+
+.mini { width: 100%; height: auto; image-rendering: pixelated; }
+.mini .court { fill: var(--court); stroke: var(--lines); stroke-width: 2; }
+.mini .line { stroke: var(--lines); stroke-width: 2; }
+.mini .net { fill: var(--net); }
+.mini .cpu { fill: #f08a24; }
+.mini .me { fill: #f78fe0; }
+.mini .ball { fill: #ffee00; animation: rally 1.6s steps(8) infinite; }
+
+.hint { margin-top: 22px; color: #8f7fc4; font-size: 0.75em; }
+
+/* ---------- Jogo ---------- */
+header { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 10px; font-size: 0.85em; }
+#score { color: var(--cyan); }
+#lives { color: var(--pink); letter-spacing: 3px; }
+#record { color: var(--yellow); }
+.link { background: none; border: 2px solid var(--cyan); color: var(--cyan); cursor: pointer; font: inherit; padding: 2px 8px; text-transform: inherit; }
+.link:hover { background: var(--cyan); color: #000; }
 
 .stage { position: relative; }
 canvas {
-  width: 100%; aspect-ratio: 4 / 3; display: block;
-  image-rendering: pixelated; border: 2px solid var(--vscode-panel-border); outline: none;
+  width: 100%; aspect-ratio: 4 / 3; display: block; outline: none;
+  image-rendering: pixelated;
+  border: 4px solid var(--yellow);
+  box-shadow: 0 0 0 3px #000, 0 0 26px var(--pink);
 }
 #overlay {
   position: absolute; inset: 0; display: flex; flex-direction: column;
-  align-items: center; justify-content: center; gap: 6px;
-  background: rgba(0, 0, 0, 0.7); color: #fff;
+  align-items: center; justify-content: center; gap: 8px;
+  background: rgba(13, 2, 33, 0.85);
 }
-#overlay .record { color: #ffd700; font-weight: bold; }
-#overlay button, .sport { font-family: inherit; }
+#overlay h2 { margin: 0; font-size: clamp(28px, 8vw, 46px); color: #ff3b3b; text-shadow: 3px 3px 0 #000, 0 0 18px #ff3b3b; }
+#overlay p { margin: 0; }
+#overlay .record { color: var(--yellow); animation: blink 0.8s steps(2, start) infinite; }
 #overlay button {
-  padding: 8px 16px; cursor: pointer; border: none; border-radius: 4px;
-  background: var(--vscode-button-background); color: var(--vscode-button-foreground);
+  margin-top: 10px; padding: 8px 14px; cursor: pointer; font: inherit; text-transform: inherit;
+  background: var(--yellow); color: #000; border: none; box-shadow: 4px 4px 0 #000;
 }
-.hint { opacity: 0.7; font-size: 0.85em; }
+#overlay button:hover { background: #fff; }
+
+@media (prefers-reduced-motion: reduce) {
+  .blink, .mini .ball, #overlay .record { animation: none; }
+}
