@@ -1,4 +1,5 @@
-import { BALL_RADIUS, CPU_Y, Game, PLAYER_Y } from './game.js';
+import { BALL_RADIUS, CPU_Y, Game, PLAYER_Y, WALL_X, WALL_Y } from './game.js';
+import type { Rules } from './rules.js';
 import type { Theme } from './themes.js';
 
 // Draws at low resolution (320x240); CSS scales it up with crisp pixels.
@@ -8,6 +9,7 @@ const COURT_TOP = 14;
 const COURT_BOTTOM = 222;
 const BOTTOM_WIDTH = 280;
 const TOP_SCALE = 0.72; // the court is narrower at the back (perspective)
+const HEIGHT_SCALE = 110; // screen pixels per unit of ball height
 
 const scaleAt = (y: number) => TOP_SCALE + (1 - TOP_SCALE) * y;
 const screenX = (x: number, y: number) => WIDTH / 2 + (x - 0.5) * BOTTOM_WIDTH * scaleAt(y);
@@ -29,7 +31,11 @@ const CPU_LOOK: Look = { hair: '#f08a24', shirt: '#9a9a9a', skin: '#d9b27c' };
 export class Renderer {
   private readonly ctx: CanvasRenderingContext2D;
 
-  constructor(canvas: HTMLCanvasElement, private readonly theme: Theme) {
+  constructor(
+    canvas: HTMLCanvasElement,
+    private readonly theme: Theme,
+    private readonly rules: Rules,
+  ) {
     canvas.width = WIDTH;
     canvas.height = HEIGHT;
     this.ctx = canvas.getContext('2d')!;
@@ -37,10 +43,12 @@ export class Renderer {
 
   render(game: Game): void {
     this.drawCourt();
+    if (this.rules.walls) this.drawWalls();
     this.drawPlayer(game.cpu.x, CPU_Y, CPU_LOOK, true);
     this.drawNet();
     this.drawPlayer(game.player.x, PLAYER_Y, PLAYER_LOOK, false);
-    if (game.phase !== 'over') this.drawBall(game.ball.x, game.ball.y);
+    if (game.phase !== 'over') this.drawBall(game.ball.x, game.ball.y, game.ball.z);
+    if (game.phase === 'serving' && game.message) this.drawMessage(game.message);
   }
 
   private rect(color: string, x: number, y: number, w: number, h: number): void {
@@ -108,12 +116,35 @@ export class Renderer {
     r('#cfd8dc', 8, -24, 5, 7);
   }
 
-  private drawBall(x: number, y: number): void {
+  /** Padel walls: a glass-like frame just outside the court lines. */
+  private drawWalls(): void {
+    const glass = 'rgba(255, 255, 255, 0.6)';
+    const wall = (x1: number, y1: number, x2: number, y2: number) =>
+      this.line(glass, screenX(x1, y1), screenY(y1), screenX(x2, y2), screenY(y2));
+    wall(-WALL_X, -WALL_Y, -WALL_X, 1 + WALL_Y);
+    wall(1 + WALL_X, -WALL_Y, 1 + WALL_X, 1 + WALL_Y);
+    wall(-WALL_X, -WALL_Y, 1 + WALL_X, -WALL_Y);
+    wall(-WALL_X, 1 + WALL_Y, 1 + WALL_X, 1 + WALL_Y);
+  }
+
+  /** The ball is lifted by its height `z`; the shadow stays on the floor. */
+  private drawBall(x: number, y: number, z: number): void {
     const s = scaleAt(y);
     const d = Math.max(3, Math.round(BALL_RADIUS * 2 * BOTTOM_WIDTH * s));
     const sx = screenX(x, y);
     const sy = screenY(y);
     this.rect('#00000055', sx - d / 2, sy + 2, d, Math.max(1, d / 2)); // shadow
-    this.rect('#ffee00', sx - d / 2, sy - d / 2 - 2, d, d);
+    this.rect('#ffee00', sx - d / 2, sy - d / 2 - 2 - z * HEIGHT_SCALE * s, d, d);
+  }
+
+  /** How the last point ended ("OUT!", "MISSED"...). */
+  private drawMessage(text: string): void {
+    const { ctx } = this;
+    ctx.font = 'bold 18px monospace';
+    ctx.textAlign = 'center';
+    ctx.fillStyle = '#000000';
+    ctx.fillText(text, WIDTH / 2 + 1, 181);
+    ctx.fillStyle = '#ffe14d';
+    ctx.fillText(text, WIDTH / 2, 180);
   }
 }

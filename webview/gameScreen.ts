@@ -2,6 +2,7 @@ import { $, cloneTemplate, field, formatScore } from './dom.js';
 import { Game } from './game.js';
 import { Input } from './input.js';
 import { pointerToCourtX, Renderer } from './renderer.js';
+import { RULES } from './rules.js';
 import { Sport, THEMES } from './themes.js';
 
 export interface GameScreenEvents {
@@ -37,12 +38,16 @@ export class GameScreen {
     this.root.hidden = false;
     this.overlay.hidden = true;
 
-    const game = new Game({
-      onChange: (score, lives) => this.updateHud(score, lives, record),
-      onOver: (score) => this.finish(score),
-    });
+    const rules = RULES[sport];
+    const game = new Game(
+      {
+        onChange: (score, lives) => this.updateHud(score, lives, record),
+        onOver: (score) => this.finish(score),
+      },
+      rules,
+    );
     const input = new Input(this.canvas, pointerToCourtX);
-    const renderer = new Renderer(this.canvas, THEMES[sport]);
+    const renderer = new Renderer(this.canvas, THEMES[sport], rules);
     const session: Session = { sport, record, game, input, frame: 0 };
     this.session = session;
 
