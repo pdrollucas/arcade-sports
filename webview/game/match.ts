@@ -3,7 +3,7 @@ import type { Point } from './referee.js';
 
 export type Phase = 'serving' | 'playing' | 'over';
 
-const START_LIVES = 3;
+export const START_LIVES = 3;
 const SERVE_DELAY = 1.2; // seconds between points
 const SERVE_HOLD = 0.5; // the ball goes back to the server's racket for the last seconds
 

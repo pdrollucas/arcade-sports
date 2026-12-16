@@ -1,6 +1,6 @@
 // Entry point: wires the menu, the game screen and the extension together.
-import { GameScreen } from './ui/gameScreen.js';
-import { Menu } from './ui/menu.js';
+import { GameScreen } from './ui/play/gameScreen.js';
+import { Menu } from './ui/menu/menu.js';
 import { Records, Sport } from './game/sports.js';
 
 declare function acquireVsCodeApi(): { postMessage(message: unknown): void };
