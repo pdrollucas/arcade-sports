@@ -1,6 +1,17 @@
+# Only the compiled extension, the webview bundle and the media files go into the package.
 .vscode/**
 src/**
 webview/**
+shared/**
+test/**
+out/test/**
 node_modules/**
-tsconfig.json
 **/*.map
+**/*.ts
+tsconfig*.json
+eslint.config.mjs
+.prettierrc.json
+.prettierignore
+.gitignore
+.gitattributes
+package-lock.json
