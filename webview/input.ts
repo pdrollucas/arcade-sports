@@ -7,7 +7,10 @@ export class Input implements Controls {
   pointerX: number | null = null;
 
   /** `toCourtX` converts the mouse position on screen (0..1) to a court coordinate. */
-  constructor(private readonly canvas: HTMLCanvasElement, private readonly toCourtX: (n: number) => number) {
+  constructor(
+    private readonly canvas: HTMLCanvasElement,
+    private readonly toCourtX: (n: number) => number,
+  ) {
     window.addEventListener('keydown', this.onKey);
     window.addEventListener('keyup', this.onKey);
     canvas.addEventListener('pointermove', this.onPointer);
