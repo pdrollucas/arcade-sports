@@ -1,19 +1,19 @@
 import { BALL_RADIUS, CPU_Y, Game, PLAYER_Y } from './game.js';
 import type { Theme } from './themes.js';
 
-// Desenha em baixa resolução (320x240); o CSS amplia com pixels nítidos.
+// Draws at low resolution (320x240); CSS scales it up with crisp pixels.
 const WIDTH = 320;
 const HEIGHT = 240;
 const COURT_TOP = 14;
 const COURT_BOTTOM = 222;
 const BOTTOM_WIDTH = 280;
-const TOP_SCALE = 0.72; // a quadra é mais estreita ao fundo (perspectiva)
+const TOP_SCALE = 0.72; // the court is narrower at the back (perspective)
 
 const scaleAt = (y: number) => TOP_SCALE + (1 - TOP_SCALE) * y;
 const screenX = (x: number, y: number) => WIDTH / 2 + (x - 0.5) * BOTTOM_WIDTH * scaleAt(y);
 const screenY = (y: number) => COURT_TOP + y * (COURT_BOTTOM - COURT_TOP);
 
-/** Converte uma posição horizontal na tela (0..1) para x na quadra, na linha do jogador. */
+/** Converts a horizontal screen position (0..1) to a court x on the player's line. */
 export function pointerToCourtX(normalized: number): number {
   return 0.5 + ((normalized - 0.5) * WIDTH) / (BOTTOM_WIDTH * scaleAt(PLAYER_Y));
 }
@@ -48,7 +48,7 @@ export class Renderer {
     this.ctx.fillRect(Math.round(x), Math.round(y), Math.max(1, Math.round(w)), Math.max(1, Math.round(h)));
   }
 
-  /** Linha com aparência pixelada (sem suavização). */
+  /** Line with a pixelated look (no anti-aliasing). */
   private line(color: string, x1: number, y1: number, x2: number, y2: number): void {
     const steps = Math.max(Math.abs(x2 - x1), Math.abs(y2 - y1));
     for (let i = 0; i <= steps; i++) {
@@ -69,11 +69,11 @@ export class Renderer {
       const half = (BOTTOM_WIDTH * scaleAt(y)) / 2;
       this.rect(court, WIDTH / 2 - half, sy, half * 2, 1);
     }
-    this.courtLine(0, 0, 1, 0); // fundo (CPU)
-    this.courtLine(0, 1, 1, 1); // fundo (jogador)
-    this.courtLine(0, 0, 0, 1); // laterais
+    this.courtLine(0, 0, 1, 0); // baseline (CPU)
+    this.courtLine(0, 1, 1, 1); // baseline (player)
+    this.courtLine(0, 0, 0, 1); // sidelines
     this.courtLine(1, 0, 1, 1);
-    this.courtLine(0, 0.25, 1, 0.25); // linhas de saque
+    this.courtLine(0, 0.25, 1, 0.25); // service lines
     this.courtLine(0, 0.75, 1, 0.75);
     this.courtLine(0.5, 0.25, 0.5, 0.75);
   }
@@ -86,25 +86,25 @@ export class Renderer {
     for (let x = 0; x < width; x += 2) {
       for (let row = 0; row < 8; row += 2) this.rect(this.theme.net, left + x, y - 3 + row, 1, 1);
     }
-    this.rect(this.theme.net, left, y - 4, width, 2); // fita superior
+    this.rect(this.theme.net, left, y - 4, width, 2); // top tape
   }
 
-  /** Jogador em pixel art. `facingDown` = jogador do topo (de frente); o da base aparece de costas. */
+  /** Pixel-art player. `facingDown` = the top player (front view); the bottom one is seen from behind. */
   private drawPlayer(courtX: number, courtY: number, look: Look, facingDown: boolean): void {
     const s = scaleAt(courtY);
     const cx = screenX(courtX, courtY);
-    const fy = screenY(courtY) + 8 * s; // pés
+    const fy = screenY(courtY) + 8 * s; // feet
     const r = (color: string, x: number, y: number, w: number, h: number) =>
       this.rect(color, cx + x * s, fy + y * s, w * s, h * s);
 
-    r('#00000033', -6, -1, 12, 3); // sombra
-    r(look.skin, -4, -5, 3, 5); // pernas
+    r('#00000033', -6, -1, 12, 3); // shadow
+    r(look.skin, -4, -5, 3, 5); // legs
     r(look.skin, 1, -5, 3, 5);
-    r(look.shirt, -5, -13, 10, 8); // camisa
-    r(look.skin, 5, -14, 3, 2); // braço
-    r(look.hair, -4, -20, 8, 7); // cabeça
-    if (facingDown) r(look.skin, -3, -16, 6, 3); // rosto
-    r('#111111', 7, -25, 7, 9); // raquete
+    r(look.shirt, -5, -13, 10, 8); // shirt
+    r(look.skin, 5, -14, 3, 2); // arm
+    r(look.hair, -4, -20, 8, 7); // head
+    if (facingDown) r(look.skin, -3, -16, 6, 3); // face
+    r('#111111', 7, -25, 7, 9); // racket
     r('#cfd8dc', 8, -24, 5, 7);
   }
 
@@ -113,7 +113,7 @@ export class Renderer {
     const d = Math.max(3, Math.round(BALL_RADIUS * 2 * BOTTOM_WIDTH * s));
     const sx = screenX(x, y);
     const sy = screenY(y);
-    this.rect('#00000055', sx - d / 2, sy + 2, d, Math.max(1, d / 2)); // sombra
+    this.rect('#00000055', sx - d / 2, sy + 2, d, Math.max(1, d / 2)); // shadow
     this.rect('#ffee00', sx - d / 2, sy - d / 2 - 2, d, d);
   }
 }

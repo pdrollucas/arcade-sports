@@ -3,10 +3,10 @@ import * as path from 'path';
 import * as vscode from 'vscode';
 import { isSport, RecordsStore } from './RecordsStore';
 
-/** Mensagens que o webview envia para a extensão. */
+/** Messages the webview sends to the extension. */
 type WebviewMessage = { type: 'ready' } | { type: 'gameOver'; sport: unknown; score: unknown };
 
-/** Painel (webview) que hospeda os jogos. Só existe um por vez. */
+/** Panel (webview) that hosts the games. Only one can exist at a time. */
 export class GamePanel {
   private static current: GamePanel | undefined;
 
@@ -52,7 +52,7 @@ export class GamePanel {
     }
   }
 
-  /** Lê media/index.html e troca os marcadores {{...}} pelos endereços válidos dentro do webview. */
+  /** Reads media/index.html and replaces the {{...}} placeholders with addresses that are valid inside the webview. */
   private renderHtml(): string {
     const webview = this.panel.webview;
     const uri = (...segments: string[]) =>

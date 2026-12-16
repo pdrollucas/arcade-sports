@@ -1,4 +1,4 @@
-// Ponto de entrada: liga o menu, a tela do jogo e a extensão.
+// Entry point: wires the menu, the game screen and the extension together.
 import { GameScreen } from './gameScreen.js';
 import { Menu } from './menu.js';
 import { Records, Sport } from './themes.js';
@@ -6,7 +6,7 @@ import { Records, Sport } from './themes.js';
 declare function acquireVsCodeApi(): { postMessage(message: unknown): void };
 const vscode = acquireVsCodeApi();
 
-let records: Records = { volei: 0, tenis: 0, padel: 0 };
+let records: Records = { volleyball: 0, tennis: 0, padel: 0 };
 
 const menu = new Menu(play);
 const gameScreen = new GameScreen({
@@ -27,7 +27,7 @@ function showMenu(): void {
   menu.show(records);
 }
 
-// A extensão envia os recordes salvos.
+// The extension sends the saved records.
 window.addEventListener('message', (e) => {
   if (e.data?.type === 'records') {
     records = e.data.records;

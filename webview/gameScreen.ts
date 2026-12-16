@@ -5,9 +5,9 @@ import { pointerToCourtX, Renderer } from './renderer.js';
 import { Sport, THEMES } from './themes.js';
 
 export interface GameScreenEvents {
-  /** O jogador pediu para voltar ao menu (botão ou Esc). */
+  /** The player asked to go back to the menu (button or Esc). */
   onExit(): void;
-  /** A partida terminou com essa pontuação. */
+  /** The match ended with this score. */
   onGameOver(sport: Sport, score: number): void;
 }
 
@@ -19,7 +19,7 @@ interface Session {
   frame: number;
 }
 
-/** Tela da partida: HUD, loop do jogo e o "Game Over". Atalhos: Esc (menu) e Espaço/Enter (de novo). */
+/** Match screen: HUD, game loop and the "Game Over" overlay. Shortcuts: Esc (menu) and Space/Enter (play again). */
 export class GameScreen {
   private readonly root = $('game');
   private readonly canvas = $<HTMLCanvasElement>('canvas');
@@ -31,7 +31,7 @@ export class GameScreen {
     window.addEventListener('keydown', (e) => this.onKey(e));
   }
 
-  /** Começa uma partida. `record` é o recorde atual do esporte. */
+  /** Starts a match. `record` is the sport's current hi-score. */
   start(sport: Sport, record: number): void {
     this.stop();
     this.root.hidden = false;
@@ -56,7 +56,7 @@ export class GameScreen {
     session.frame = requestAnimationFrame(loop);
   }
 
-  /** Encerra a partida e esconde a tela. */
+  /** Ends the match and hides the screen. */
   stop(): void {
     if (this.session) {
       cancelAnimationFrame(this.session.frame);
@@ -74,15 +74,15 @@ export class GameScreen {
   }
 
   private updateHud(score: number, lives: number, record: number): void {
-    $('score').textContent = `Pontos ${formatScore(score)}`;
+    $('score').textContent = `Score ${formatScore(score)}`;
     $('lives').textContent = '❤'.repeat(Math.max(0, lives)) + '♡'.repeat(Math.max(0, 3 - lives));
-    $('record').textContent = `Recorde ${formatScore(Math.max(record, score))}`;
+    $('record').textContent = `Hi-score ${formatScore(Math.max(record, score))}`;
   }
 
   private finish(score: number): void {
     const s = this.session!;
     const isRecord = score > s.record;
-    s.record = Math.max(s.record, score); // "jogar de novo" já começa com o recorde certo
+    s.record = Math.max(s.record, score); // "play again" already starts with the right hi-score
     this.events.onGameOver(s.sport, score);
 
     const content = cloneTemplate('tpl-gameover');

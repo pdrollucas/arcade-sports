@@ -1,7 +1,7 @@
 {
   "name": "arcade-sports",
   "displayName": "Arcade Sports",
-  "description": "Mini-games de vôlei, tênis e padel para jogar enquanto você espera o Claude responder.",
+  "description": "Quick retro arcade mini-games for the in-between moments: volleyball, tennis and padel, right inside VS Code.",
   "version": "0.0.1",
   "publisher": "local",
   "engines": { "vscode": "^1.85.0" },
@@ -9,7 +9,7 @@
   "main": "./out/extension.js",
   "contributes": {
     "commands": [
-      { "command": "arcadeSports.play", "title": "Arcade Sports: Jogar" }
+      { "command": "arcadeSports.play", "title": "Arcade Sports: Play" }
     ]
   },
   "scripts": {

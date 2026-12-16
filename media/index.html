@@ -1,8 +1,8 @@
 <!DOCTYPE html>
-<html lang="pt-BR">
+<html lang="en">
 <head>
   <meta charset="UTF-8">
-  <!-- Os trechos {{entre chaves}} são preenchidos por src/GamePanel.ts ao abrir o painel. -->
+  <!-- The {{placeholders}} are filled in by src/GamePanel.ts when the panel opens. -->
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src {{cspSource}}; script-src {{cspSource}};">
   <link rel="stylesheet" href="{{styleUri}}">
   <title>Arcade Sports</title>
@@ -10,10 +10,10 @@
 <body>
   <section id="menu">
     <h1 class="title"><span>ARCADE</span><span>SPORTS</span></h1>
-    <p class="tagline">Enquanto o Claude pensa...</p>
-    <p class="blink">▶ escolha seu jogo ◀</p>
+    <p class="tagline">Waiting on something? Play a quick game</p>
+    <p class="blink">▶ pick your game ◀</p>
     <div class="sports" id="sports"></div>
-    <p class="hint">Clique ou aperte 1, 2 ou 3</p>
+    <p class="hint">Click or press 1, 2 or 3</p>
   </section>
 
   <section id="game" hidden>
@@ -27,10 +27,10 @@
       <canvas id="canvas" width="320" height="240" tabindex="0"></canvas>
       <div id="overlay" hidden></div>
     </div>
-    <p class="hint">← → ou A / D ou mouse para mover · Esc volta ao menu</p>
+    <p class="hint">← → or A / D or mouse to move · Esc for menu</p>
   </section>
 
-  <!-- Modelos clonados pelo webview/main.ts: o HTML fica aqui e o código só preenche os textos. -->
+  <!-- Templates cloned by the webview code: the markup lives here and the code only fills in the text. -->
   <template id="tpl-sport">
     <button class="sport">
       <span class="key" data-field="key"></span>
@@ -43,15 +43,15 @@
         <rect class="ball" x="48" y="33" width="5" height="5" />
       </svg>
       <strong data-field="label"></strong>
-      <small>Recorde <span data-field="record"></span></small>
+      <small>Hi-score <span data-field="record"></span></small>
     </button>
   </template>
 
   <template id="tpl-gameover">
     <h2>GAME OVER</h2>
-    <p>Pontos: <strong data-field="score"></strong></p>
-    <p class="record" data-field="newRecord" hidden>★ Novo recorde! ★</p>
-    <button data-field="again">▶ Jogar de novo (Espaço)</button>
+    <p>Score: <strong data-field="score"></strong></p>
+    <p class="record" data-field="newRecord" hidden>★ New high score! ★</p>
+    <button data-field="again">▶ Play again (Space)</button>
   </template>
 
   <script type="module" src="{{scriptUri}}"></script>

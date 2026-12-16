@@ -1,12 +1,12 @@
-// Lógica pura do jogo (sem DOM). Coordenadas da quadra: x e y de 0 a 1.
-// y = 0 é o lado da CPU (topo), y = 1 é o lado do jogador (base); a rede fica em y = 0.5.
+// Pure game logic (no DOM). Court coordinates: x and y from 0 to 1.
+// y = 0 is the CPU side (top), y = 1 is the player side (bottom); the net sits at y = 0.5.
 
 export type Phase = 'serving' | 'playing' | 'over';
 
 export interface Controls {
   left: boolean;
   right: boolean;
-  /** Posição do mouse na quadra (0..1) ou null se o teclado está em uso. */
+  /** Mouse position on the court (0..1), or null while the keyboard is in use. */
   pointerX: number | null;
 }
 
@@ -17,12 +17,12 @@ export interface GameEvents {
 
 export const PLAYER_Y = 0.92;
 export const CPU_Y = 0.08;
-export const HALF_WIDTH = 0.1; // meia largura da raquete
+export const HALF_WIDTH = 0.1; // half the racket width
 export const BALL_RADIUS = 0.02;
 
 const WALL = 0.02;
 const START_LIVES = 3;
-const SERVE_DELAY = 0.9; // segundos
+const SERVE_DELAY = 0.9; // seconds
 const BASE_SPEED = 0.7;
 const MAX_SIDE_SPEED = 0.55;
 const MAX_SPEED_MULTIPLIER = 1.8;
@@ -48,7 +48,7 @@ export class Game {
   }
 
   update(dt: number, controls: Controls): void {
-    dt = Math.min(dt, 0.05); // evita saltos se a aba ficou em segundo plano
+    dt = Math.min(dt, 0.05); // avoids big jumps if the tab was in the background
     this.movePlayer(dt, controls);
     if (this.phase === 'over') return;
 
@@ -72,7 +72,7 @@ export class Game {
     p.x = clamp(p.x, HALF_WIDTH / 2, 1 - HALF_WIDTH / 2);
   }
 
-  /** A CPU fica mais rápida a cada ponto que você faz. */
+  /** The CPU gets faster with every point you score. */
   private moveCpu(dt: number): void {
     const speed = Math.min(0.45 + 0.03 * this.score, 0.9);
     const target = this.phase === 'playing' && this.ball.vy < 0 ? this.ball.x + this.cpu.aim : 0.5;
@@ -113,14 +113,14 @@ export class Game {
     }
   }
 
-  /** O ângulo da devolução depende de onde a bola bate na raquete. */
+  /** The return angle depends on where the ball hits the racket. */
   private playerHit(reach: number): void {
     const b = this.ball;
     this.speedMultiplier = Math.min(this.speedMultiplier * 1.04, MAX_SPEED_MULTIPLIER);
     b.y = PLAYER_Y;
     b.vy = -BASE_SPEED * this.speedMultiplier;
     b.vx = ((b.x - this.player.x) / reach) * MAX_SIDE_SPEED * this.speedMultiplier;
-    this.cpu.aim = randomSigned() * HALF_WIDTH * 0.9; // onde a CPU vai tentar acertar a bola
+    this.cpu.aim = randomSigned() * HALF_WIDTH * 0.9; // where the CPU will try to hit the ball
   }
 
   private cpuHit(): void {

@@ -1,7 +1,7 @@
 import { $, cloneTemplate, field, formatScore } from './dom.js';
 import { Records, Sport, SPORTS, THEMES } from './themes.js';
 
-/** Tela de escolha do esporte. Atalhos: teclas 1, 2 e 3. */
+/** Sport selection screen. Shortcuts: keys 1, 2 and 3. */
 export class Menu {
   private readonly root = $('menu');
   private readonly list = $('sports');
@@ -42,7 +42,7 @@ export class Menu {
     field(card, 'key').textContent = String(index + 1);
     field(card, 'label').textContent = theme.label;
     field(card, 'record').textContent = formatScore(record);
-    // style.setProperty é permitido pela CSP; o atributo style="" inline não é.
+    // style.setProperty is allowed by the CSP; an inline style="" attribute is not.
     card.style.setProperty('--court', theme.court);
     card.style.setProperty('--lines', theme.lines);
     card.style.setProperty('--net', theme.net);

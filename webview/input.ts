@@ -1,12 +1,12 @@
 import type { Controls } from './game.js';
 
-/** Teclado (setas / A D) e mouse. Se uma tecla é usada, o mouse é ignorado até mexer de novo. */
+/** Keyboard (arrows / A D) and mouse. Once a key is used, the mouse is ignored until it moves again. */
 export class Input implements Controls {
   left = false;
   right = false;
   pointerX: number | null = null;
 
-  /** `toCourtX` converte a posição do mouse na tela (0..1) para a coordenada da quadra. */
+  /** `toCourtX` converts the mouse position on screen (0..1) to a court coordinate. */
   constructor(private readonly canvas: HTMLCanvasElement, private readonly toCourtX: (n: number) => number) {
     window.addEventListener('keydown', this.onKey);
     window.addEventListener('keyup', this.onKey);

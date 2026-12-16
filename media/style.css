@@ -1,4 +1,4 @@
-/* Tema arcade retrô. Sem fontes externas (a CSP do painel não permite). */
+/* Retro arcade theme. No external fonts (the panel's CSP doesn't allow them). */
 :root {
   --yellow: #ffe14d;
   --pink: #ff2ea6;
@@ -22,7 +22,7 @@ body {
 }
 section { position: relative; z-index: 1; max-width: 700px; margin: 0 auto; padding: 20px 16px; }
 
-/* Linhas de TV antiga */
+/* Old TV scanlines */
 body::after {
   content: "";
   position: fixed; inset: 0; z-index: 5; pointer-events: none;
@@ -73,7 +73,7 @@ body::after {
 
 .hint { margin-top: 22px; color: #8f7fc4; font-size: 0.75em; }
 
-/* ---------- Jogo ---------- */
+/* ---------- Game ---------- */
 header { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 10px; font-size: 0.85em; }
 #score { color: var(--cyan); }
 #lives { color: var(--pink); letter-spacing: 3px; }
